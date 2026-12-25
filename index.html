@@ -83,7 +83,13 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:none;padding:6px 14px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hero{padding:56px 0 36px}
+.hero{padding:56px 0 36px;display:flex;justify-content:space-between;align-items:flex-start;gap:28px}
+.hero-text{flex:1 1 0;min-width:0}
+.support{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:8px}
+.support span{font-weight:800;font-size:.85rem;color:var(--muted);letter-spacing:.02em}
+.support a{display:inline-block;border:1.5px solid var(--green);border-radius:999px;padding:6px 18px;color:var(--green);font-weight:800;text-decoration:none}
+.support a:hover{background:var(--green);color:#fff}
+@media(max-width:720px){.hero{flex-direction:column;gap:18px;padding:40px 0 28px}.support{margin-top:0}}
 h1{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 14px;max-width:16em}
 .hero p{font-size:1.1rem;color:var(--muted);max-width:34em;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:start}
@@ -155,12 +161,18 @@ footer{margin-top:44px;color:var(--muted);font-size:.9rem;border-top:1px solid v
     </div>
   </header>
   <section class="hero">
-    <h1 data-t="h1"></h1>
-    <p data-t="sub"></p>
+    <div class="hero-text">
+      <h1 data-t="h1"></h1>
+      <p data-t="sub"></p>
+    </div>
+    <aside class="support">
+      <span data-t="supp"></span>
+      <a href="https://www.patreon.com/cw/LuckyGreenhorn" target="_blank" rel="noopener">Patreon</a>
+    </aside>
   </section>
   <main class="grid" id="apps"></main>
   <section class="sec" id="sec"></section>
-  <footer><p data-t="ai"></p><p><span data-t="contact"></span> <a href="mailto:luckyapps1975@gmail.com">luckyapps1975@gmail.com</a></p><p><a href="privacy-site.html" data-t="d_site"></a></p><p data-t="foot"></p></footer>
+  <footer><p><span data-t="contact"></span> <a href="mailto:luckyapps1975@gmail.com">luckyapps1975@gmail.com</a></p><p><a href="privacy-site.html" data-t="d_site"></a></p><p data-t="foot"></p></footer>
 </div>
 
 <div id="lb" hidden role="dialog" aria-modal="true">
@@ -332,7 +344,7 @@ var TEXT = {
     ready: "Готово", dev: "В разработке",
     hint_android: "Браузер может показать предупреждение при скачивании нового файла. Телефон может спросить разрешение на установку из этого источника.",
     hint_windows: "Браузер может показать предупреждение при скачивании нового файла. Windows может показать окно «Система Windows защитила ваш компьютер».",
-    ai: "При создании приложений использовался AI (ChatGPT, Kimi 2.6 Adagio, Claude Sonnet).", sec_h: "Безопасность", sec_p: ["Файлы приложений новые: у них пока нет платной цифровой подписи и накопленной репутации, поэтому телефон, Windows или антивирус могут отреагировать на них предупреждением.", "Это не значит, что файл опасен, но для вашей безопасности рекомендуем перед установкой проверить скачанный файл любыми доступными способами и программами по вашему выбору, например антивирусом на вашем устройстве или онлайн-сервисами наподобие <a href='https://www.virustotal.com/' target='_blank' rel='noopener'>VirusTotal</a>.", "Каждый файл программы BTRMousePlus перед упаковкой проверен на VirusTotal отдельно. Установщик создан в Inno Setup Compiler. Предупреждение при проверке установщика мы связываем с тем, что файл новый и не имеет цифровой подписи и накопленной репутации: тестовый установщик без нашей программы вызвал похожие предупреждения."],
+    supp: "Поддержка", sec_h: "Безопасность", sec_p: ["Файлы приложений новые: у них пока нет платной цифровой подписи и накопленной репутации, поэтому телефон, Windows или антивирус могут отреагировать на них предупреждением.", "Это не значит, что файл опасен, но для вашей безопасности рекомендуем перед установкой проверить скачанный файл любыми доступными способами и программами по вашему выбору, например антивирусом на вашем устройстве или онлайн-сервисами наподобие <a href='https://www.virustotal.com/' target='_blank' rel='noopener'>VirusTotal</a>.", "Каждый файл программы BTRMousePlus перед упаковкой проверен на VirusTotal отдельно. Установщик создан в Inno Setup Compiler. Предупреждение при проверке установщика мы связываем с тем, что файл новый и не имеет цифровой подписи и накопленной репутации: тестовый установщик без нашей программы вызвал похожие предупреждения."],
     contact: "Замечания и пожелания:", foot: "© LuckyGreenhorn. Все права защищены."
   },
   en: {
@@ -343,7 +355,7 @@ var TEXT = {
     ready: "Ready", dev: "In development",
     hint_android: "Your browser may show a warning when downloading a new file. Your phone may ask to allow installs from this source.",
     hint_windows: "Your browser may show a warning when downloading a new file. Windows may show a \"Windows protected your PC\" window.",
-    ai: "AI (ChatGPT, Kimi 2.6 Adagio, Claude Sonnet) was used to create the apps.", sec_h: "Safety", sec_p: ["The app files are new: they do not yet have a paid digital signature or an established reputation, so your phone, Windows or antivirus may react to them with a warning.", "This does not mean the file is dangerous, but for your safety we recommend checking the downloaded file before installing, by any available means and programs of your choice, for example with an antivirus on your device or online services such as <a href='https://www.virustotal.com/' target='_blank' rel='noopener'>VirusTotal</a>.", "Each file of the BTRMousePlus program was checked on VirusTotal separately before packaging. The installer was created with Inno Setup Compiler. We associate the warning shown for the installer with the fact that it is a new file without a digital signature and an established reputation: a test installer without our program triggered similar warnings."],
+    supp: "Support", sec_h: "Safety", sec_p: ["The app files are new: they do not yet have a paid digital signature or an established reputation, so your phone, Windows or antivirus may react to them with a warning.", "This does not mean the file is dangerous, but for your safety we recommend checking the downloaded file before installing, by any available means and programs of your choice, for example with an antivirus on your device or online services such as <a href='https://www.virustotal.com/' target='_blank' rel='noopener'>VirusTotal</a>.", "Each file of the BTRMousePlus program was checked on VirusTotal separately before packaging. The installer was created with Inno Setup Compiler. We associate the warning shown for the installer with the fact that it is a new file without a digital signature and an established reputation: a test installer without our program triggered similar warnings."],
     contact: "Feedback and suggestions:", foot: "© LuckyGreenhorn. All rights reserved."
   }
 };
