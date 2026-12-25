@@ -89,14 +89,12 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .support span{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:1rem;color:var(--ink)}
 .support a{display:inline-block;background:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:8px 24px;color:#fff;font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:1rem;text-decoration:none}
 .support a:hover{background:var(--green);border-color:var(--green)}
-@media(min-width:1440px){.support{position:fixed;top:128px;left:calc(50% + 480px + 32px);margin-top:0}}
+@media(min-width:1440px){.support{position:fixed;top:24px;left:calc(50% + 480px + 32px);margin-top:0}}
 @media(max-width:720px){.hero{flex-direction:column;gap:18px;padding:40px 0 28px}.support{margin-top:0}}
 h1{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 14px;max-width:16em}
 .hero p{font-size:1.1rem;color:var(--muted);max-width:34em;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:start}
-.app{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.app-app1{border-color:var(--green)}
-.app-app2{border-color:var(--ink)}
+.app{background:var(--card);border:1.5px solid var(--green);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;gap:14px;align-items:center}
 .icon{width:64px;height:64px;flex:none;object-fit:contain}
 .icon.round{border-radius:15px}
@@ -122,7 +120,7 @@ details p a{color:var(--green);font-weight:800}
 .dl2:hover{background:var(--ink);color:#fff}
 .dl[aria-disabled=true]{background:#c9d6cd;color:#5b7267;pointer-events:none}
 .hint{font-size:.88rem;color:var(--muted);margin:0}
-.sec{margin-top:30px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:6px 24px 20px}
+.sec{margin-top:30px;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:6px 24px 20px}
 .sec h3{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-weight:500;font-size:1.05rem;margin:18px 0 8px}
 .sec p{margin:8px 0 0;color:var(--muted);font-size:.95rem}
 .sec a{color:var(--green);font-weight:800}
@@ -422,7 +420,7 @@ function render() {
   APPS.forEach(function (a) {
     var st = STATS[a.id], avg = st.votes ? (st.sum / st.votes).toFixed(1) : null;
     var card = document.createElement("article");
-    card.className = "app app-" + a.id;
+    card.className = "app";
     var stars = "";
     var mine = +lsGet("rated_" + a.id) || 0;
     for (var i = 1; i <= 5; i++) stars += '<button type="button" data-a="' + a.id + '" data-s="' + i + '" class="' + ((mine ? i <= mine : (avg && i <= Math.round(avg))) ? "on" : "") + '" aria-label="' + i + '"' + (mine ? " disabled" : "") + '>★</button>';
