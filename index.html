@@ -347,19 +347,20 @@ var APPS = [
     status: "wait",
     name: { ru: "LuckyPill", en: "LuckyPill" },
     desc: {
-      ru: "Приложение для Android: напоминания о приёме препаратов и дистанционное информирование получателя сообщений. Расписание, архив препаратов, журнал приёма и статистика, режим «Забота». Данные хранятся на вашем телефоне.",
-      en: "An Android app that reminds you to take your medicines and can notify a recipient remotely. Schedule, medicine archive, intake log and statistics, and a “Care” mode. Your data is stored on your phone."
+      ru: "Приложение для Android: напоминания о приёме препаратов и, в режиме «Забота», сообщения получателю в Telegram. Расписание, архив препаратов и статистика приёма. Данные хранятся на вашем телефоне.",
+      en: "An Android app that reminds you to take your medicines and, in the “Care” mode, sends messages to a recipient in Telegram. Schedule, medicine archive and intake statistics. Your data is stored on your phone."
     },
-    feat: { ru: [], en: [] },
+    req: {
+      ru: "Версии Android: 8.0 и новее.",
+      en: "Android versions: 8.0 and newer."
+    },
+    feat: {
+      ru: ["Карточка препарата: название, вид, доза, связь с едой, способ приёма, особые указания", "Курс: постоянно, заданное количество дней или до даты", "Учёт остатка (по желанию) с предупреждением, когда препарат заканчивается", "Напоминания: от 1 до 4, с интервалом от 5 до 30 минут; кнопки «Принял» и «Позже»", "Сигнал со звуком и вибрацией, в том числе на заблокированном экране; выбор мелодии и громкости", "Архив препаратов, который можно передать файлом на другой телефон", "Статистика за день, период или месяц: картинка для врача, копия данных в файл", "Режим «Забота»: получателю приходят сообщения о пропущенном и раннем приёме, об остатке препаратов и низком заряде телефона; по желанию переключатель «На связи» передаёт процент заряда и состояние телефона", "Настройки можно защитить кодом из четырёх цифр", "Светлая и тёмная тема"],
+      en: ["Medicine card: name, form, dose, relation to food, way of taking, special instructions", "Course: ongoing, a set number of days or until a date", "Optional stock tracking with a warning when a medicine is running out", "Reminders: 1 to 4, at intervals of 5 to 30 minutes; “Taken” and “Later” buttons", "Signal with sound and vibration, including on the lock screen; choice of melody and volume", "Medicine archive that can be passed to another phone as a file", "Statistics for a day, a period or a month: a picture for the doctor, a copy of the data as a file", "“Care” mode: the recipient receives messages about missed and early intakes, remaining stock and low phone battery; optionally, an “Online” notification with the battery level at chosen times", "Settings can be protected with a four-digit code", "Light and dark themes"]
+    },
     more: {
-      ru: [
-        "Приложение не является медицинским изделием, не даёт медицинских рекомендаций и не заменяет врача. Напоминание — вспомогательное средство.",
-        "Режим «Забота» использует интернет и сторонний сервис Telegram; без него приложение к сети не обращается."
-      ],
-      en: [
-        "The app is not a medical device, gives no medical advice and does not replace a doctor. A reminder is only an aid.",
-        "The “Care” mode uses the internet and the third-party service Telegram; without it the app does not access the network."
-      ]
+      ru: ["Приложение не является медицинским изделием, не даёт медицинских рекомендаций и не заменяет врача. Напоминание — вспомогательное средство: на некоторых телефонах энергосбережение может задержать или не показать сигнал, поэтому проверьте разрешения приложения.", "Режим «Забота» использует интернет и сторонний сервис Telegram. Без этого режима приложение само к сети не обращается."],
+      en: ["The app is not a medical device, gives no medical advice and does not replace a doctor. A reminder is only an aid: on some phones power saving can delay or suppress the signal, so check the app’s permissions.", "The “Care” mode uses the internet and the third-party service Telegram. Without this mode the app does not access the network on its own."]
     }
   }
 ];
@@ -472,8 +473,8 @@ function render() {
       '<p class="desc"></p>' + shots + gal + more +
       (wait ? '' : '<div class="meta"><span>' + (st.ok ? st.downloads + ' ' + dlWord(st.downloads) : "— " + T.downloads) + '</span><span>' + (st.ok ? (avg ? "★ " + avg + " (" + st.votes + ")" : T.none) : "—") + '</span></div>' +
       '<div class="stars"><span>' + (mine ? (st.fresh ? T.thanks : T.rated) + " ★" + mine : T.rate) + '</span> ' + stars + '</div>' +
-      dls +
-      (a.req ? '<p class="hint">' + a.req[lang] + '</p>' : '') + '<p class="hint">' + T["hint_" + a.platform] + '</p>') + '<p class="hint"><strong>' + T.langs + '</strong> ' + esc(a.langs.join(", ")) + '</p>' + (a.ask ? '<p class="hint"><strong>' + esc(a.ask.lead[lang]) + '</strong> ' + esc(a.ask.text[lang]) + '</p>' : '');
+      dls) +
+      (a.req ? '<p class="hint">' + a.req[lang] + '</p>' : '') + (wait ? '' : '<p class="hint">' + T["hint_" + a.platform] + '</p>') + '<p class="hint"><strong>' + T.langs + '</strong> ' + esc(a.langs.join(", ")) + '</p>' + (a.ask ? '<p class="hint"><strong>' + esc(a.ask.lead[lang]) + '</strong> ' + esc(a.ask.text[lang]) + '</p>' : '');
     var h2 = card.querySelector("h2"); h2.textContent = a.name[lang];
     if (a.ver) { var v = document.createElement("span"); v.className = "ver"; v.textContent = " " + a.ver; h2.appendChild(v); }
     card.querySelector(".desc").textContent = a.desc[lang];
