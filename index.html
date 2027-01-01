@@ -97,12 +97,13 @@ h1{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto
 .col{display:flex;flex-direction:column;gap:22px;min-width:0}
 .colh{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:1.6rem;color:var(--ink);margin:0;text-align:center}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.app{background:var(--card);border:1.5px solid var(--green);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.app{container-type:inline-size;background:var(--card);border:1.5px solid var(--green);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .top{display:flex;gap:14px;align-items:center}
 .icon{width:64px;height:64px;flex:none;object-fit:contain}
 .icon.round{border-radius:15px}
-h2{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-weight:500;font-size:1.2rem;margin:0}
-.ver{font-weight:600;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.icon.frame{box-sizing:border-box;border:1px solid var(--line);border-radius:15px;box-shadow:0 1px 4px rgba(18,53,42,.08)}
+h2{font-family:Unbounded,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-weight:500;font-size:clamp(.9rem,5.2cqw,1.2rem);margin:0}
+.ver{font-weight:600;font-size:.85rem;color:var(--muted);white-space:nowrap}
 .tag{display:inline-block;font-size:.8rem;font-weight:800;background:#e7f3ea;color:var(--green);border-radius:8px;padding:1px 8px;margin-top:4px}
 .tag.plat{background:#e8eef0;color:var(--ink)}
 .tag.dev,.tag.wait{background:#fdf3d0;color:#8a6a00}
@@ -277,6 +278,7 @@ var APPS = [
   {
     id: "app2",
     ver: "v1.0",
+    frame: true,
     docs: [
       { href: "privacy-btrmouseplus.html", ru: "Политика конфиденциальности", en: "Privacy Policy" },
       { href: "license-btrmouseplus.html", ru: "Условия использования", en: "Terms of Use" }
@@ -339,6 +341,7 @@ var APPS = [
   },
   {
     id: "app3",
+    ver: "v1.0",
     docs: [
       { href: "privacy-luckypill.html", ru: "Политика конфиденциальности", en: "Privacy Policy" },
       { href: "license-luckypill.html", ru: "Условия использования", en: "Terms of Use" }
@@ -490,14 +493,13 @@ function render() {
       : '<a class="dl" data-a="' + a.id + '" ' + (a.file ? 'href="' + a.file + '"' : 'aria-disabled="true"') + '>' + (a.file ? T["dl_" + a.platform] : T.soon) + '</a>';
     var more = '<details data-a="' + a.id + '"' + (openIds.indexOf(a.id) > -1 ? " open" : "") + '><summary>' + T.more + '</summary>' + feat + a.more[lang].map(function (p) { return Array.isArray(p) ? "<ul class='feat'>" + p.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(p) + "</p>"; }).join("") + (a.docs || [a.doc]).map(function (x) { return '<p><a href="' + x.href + '">' + x[lang] + '</a></p>'; }).join("") + '</details>';
     card.innerHTML =
-      '<div class="top"><img class="icon' + (a.round ? " round" : "") + '" src="' + a.icon + '" alt=""><div><h2></h2><span class="tag ' + a.status + '">' + T[a.status] + '</span></div></div>' +
+      '<div class="top"><img class="icon' + (a.round ? " round" : "") + (a.frame ? " frame" : "") + '" src="' + a.icon + '" alt=""><div><h2></h2><span class="tag ' + a.status + '">' + T[a.status] + '</span>' + (a.ver ? ' <span class="ver">· ' + a.ver + '</span>' : '') + '</div></div>' +
       '<p class="desc"></p>' + shots + gal + more +
       (wait ? '' : '<div class="meta"><span>' + (st.ok ? st.downloads + ' ' + dlWord(st.downloads) : "— " + T.downloads) + '</span><span>' + (st.ok ? (avg ? "★ " + avg + " (" + st.votes + ")" : T.none) : "—") + '</span></div>' +
       '<div class="stars"><span>' + (mine ? (st.fresh ? T.thanks : T.rated) + " ★" + mine : T.rate) + '</span> ' + stars + '</div>' +
       dls) +
       (a.req ? '<p class="hint">' + a.req[lang] + '</p>' : '') + (wait ? '' : '<p class="hint">' + T["hint_" + a.platform] + '</p>') + '<p class="hint"><strong>' + T.langs + '</strong> ' + esc(a.langs.join(", ")) + '</p>' + (a.ask ? '<p class="hint"><strong>' + esc(a.ask.lead[lang]) + '</strong> ' + esc(a.ask.text[lang]) + '</p>' : '');
     var h2 = card.querySelector("h2"); h2.textContent = a.name[lang];
-    if (a.ver) { var v = document.createElement("span"); v.className = "ver"; v.textContent = " " + a.ver; h2.appendChild(v); }
     card.querySelector(".desc").textContent = a.desc[lang];
     col.appendChild(card);
    });
